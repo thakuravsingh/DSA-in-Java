@@ -39,6 +39,7 @@ class Solution {
                 int newC = front.col + dir[i][1];
                 if(newR >= 0 && newR < m && newC >= 0 && newC < n){
                     if(!vis[newR][newC]){
+                        if(grid[newR][newC] == 1) return dist[front.row][front.col];
                         vis[newR][newC] = true;
                         dist[newR][newC] = dist[front.row][front.col] + 1;
                         q.add(new Pair(newR,newC));
@@ -46,13 +47,7 @@ class Solution {
                 }
             }
         }
-        int ans = Integer.MAX_VALUE;
-        for(int i = 0; i < m; i++){
-            for(int j = 0; j < n; j++){
-                if(grid[i][j] == 1 && dist[i][j] != 0) ans = Math.min(ans,dist[i][j]);
-            }
-        }
-        return ans - 1;
+        return -1;
     }
     public static void bfs(int[][] grid, boolean[][] vis, int row, int col){
         int m = grid.length;
