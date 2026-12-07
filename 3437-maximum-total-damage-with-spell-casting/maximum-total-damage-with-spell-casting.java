@@ -29,15 +29,24 @@ class Solution {
         for(int i = 1; i < nums.length; i++){
             long num = nums[i].ele;
             int freq = nums[i].freq;
-            int j;
-            for(j = i - 1; j >= 0; j--){
-                if(nums[j].ele + 2 < nums[i].ele) break;
-            }
+            int j = fxn(nums,0,i-1,nums[i].ele);
             long pick = num * freq;
             if(j >= 0) pick += dp[j];
             long skip = dp[i-1];
             dp[i] = Math.max(pick,skip);
         }
         return dp[nums.length-1];
+    }
+    public int fxn(Pair[] nums, int lo, int hi, int toExclude){
+        int ans = -1;
+        while(lo <= hi){
+            int mid = lo + (hi - lo) / 2;
+            if(nums[mid].ele + 2 < toExclude){
+                ans = mid;
+                lo = mid + 1; 
+            }
+            else hi = mid - 1;
+        }
+        return ans;
     }
 }
