@@ -4,18 +4,10 @@ class Solution {
         int max = 0;
         for(int idx = 'A'; idx <= 'Z'; idx++){
             int count = k;
-            HashSet<Integer> set = new HashSet<>();
-            int i,j;
-            for(i = 0, j = 0; j < n; j++){
-                if(s.charAt(j) != idx){
-                    count--;
-                    set.add(j);
-                }
+            for(int i = 0, j = 0; j < n; j++){
+                if(s.charAt(j) != idx) count--;
                 while(i < n && count < 0){
-                    if(set.contains(i)){
-                        set.remove(i);
-                        count++;
-                    }
+                    if(s.charAt(i) != idx) count++;
                     i++;
                 }
                 max = Math.max(max,j-i+1);
